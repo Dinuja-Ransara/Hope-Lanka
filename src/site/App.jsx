@@ -28,6 +28,18 @@ function Words({ text, start = 0, className = '' }) {
   ));
 }
 
+function ScrollWords({ text, id, style }) {
+  const ref = useRef(null);
+  const [go, setGo] = useState(!!reduceMotion);
+  useEffect(() => {
+    if (go || !ref.current) return undefined;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setGo(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [go]);
+  return <h3 ref={ref} id={id} style={style} className={`sw ${go ? 'go' : ''}`}><Words key={text} text={text} /></h3>;
+}
+
 function Modal({ children, onClose, wide, label }) {
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && onClose?.();
@@ -234,7 +246,7 @@ export default function App() {
             {donor ? (
               <button className="pill" onClick={() => setModal({ type: 'mine' })}><I.Lotus size={22} /><span>{donor.name.split(' ')[0]}</span></button>
             ) : (
-              <button className="pill" onClick={() => setModal({ type: 'signin' })}><I.Users size={22} /><span>{t.signIn}</span></button>
+              <button className="pill" onClick={() => setModal({ type: 'signin' })}><I.Users size={22} /><span>{t.signInShort}</span></button>
             )}
           </div>
       </header>
@@ -259,7 +271,7 @@ export default function App() {
           </div>
 
           <section className="eyebrow-free" id="how" aria-labelledby="howh">
-            <h3 id="howh">{t.howTitle}</h3>
+            <ScrollWords id="howh" text={t.howTitle} />
             <div className="steps">
               {[[I.Walk, 'how1t', 'how1'], [I.Shield, 'how2t', 'how2'], [I.Handshake, 'how3t', 'how3']].map(([Ic, a, b], i) => (
                 <div className="step" key={i}><div className="dot"><Ic size={30} /></div><h4>{t[a]}</h4><p>{t[b]}</p></div>
@@ -268,7 +280,7 @@ export default function App() {
           </section>
 
           <section className="eyebrow-free" id="stories" aria-labelledby="needs">
-            <div className="board-head"><h3 id="needs" style={{ marginBottom: 0 }}>{t.needsTitle}</h3>
+            <div className="board-head"><ScrollWords id="needs" style={{ marginBottom: 0 }} text={t.needsTitle} />
               {donor && <button className="btn ghost" onClick={() => setModal({ type: 'mine' })}><I.Scroll size={18} />{t.myPledgesTitle}</button>}</div>
             <div className="filters" style={{ marginTop: 22 }}>
               <div className="field"><I.Search size={20} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.searchPlaceholder} aria-label={t.searchPlaceholder} /></div>
@@ -289,7 +301,7 @@ export default function App() {
 
       <section className="cta-wrap">
         <div className="wrap"><div className="cta">
-          <div><h3>{t.ctaTitle}</h3><p>{t.ctaSub}</p></div>
+          <div><ScrollWords text={t.ctaTitle} /><p>{t.ctaSub}</p></div>
           <a className="btn gold" href="#stories"><I.HandHeart size={20} />{t.exploreNeeds}</a>
         </div></div>
       </section>
@@ -317,15 +329,14 @@ export default function App() {
             <h6>{t.footTrust}</h6>
             <ul>{[t.footTrust1, t.footTrust2, t.footTrust3].map((x) => <li key={x}><I.Shield size={18} /><span>{x}</span></li>)}</ul>
           </div>
-          <div className="f2-col">
-            <h6>{t.footLang}</h6>
-            <div className="f2-langs">{LANGS.map((l) => <button key={l.code} aria-pressed={lang === l.code} onClick={() => setLang(l.code)}>{l.short}</button>)}</div>
-          </div>
         </div>
         <div className="wrap f2-bar">
           <span>© {new Date().getFullYear()} Hope Lanka. {t.footRights}</span>
-          <span>{t.cardMotto}</span>
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t.footBack} ↑</button>
+          <span className="f2-motto">{t.cardMotto}</span>
+          <div className="f2-right">
+            <div className="f2-langs" role="group" aria-label={t.footLang}>{LANGS.map((l) => <button key={l.code} aria-pressed={lang === l.code} onClick={() => setLang(l.code)}>{l.short}</button>)}</div>
+            <button className="f2-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t.footBack} ↑</button>
+          </div>
         </div>
       </footer>
 

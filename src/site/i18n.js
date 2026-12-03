@@ -65,12 +65,59 @@ const extra = {
 
 
 const foot = {
-  en: { footExplore: 'Explore', footHow: 'How it works', footStories: 'Open stories', footTrust: 'Our promise', footTrust1: 'Families’ identities are never published', footTrust2: 'Every story is verified by our team', footTrust3: 'Donors are verified before any contact', footLang: 'Language', footRights: 'All rights reserved.', footBack: 'Back to top', ctaTitle: 'One pledge can change a family’s year.', ctaSub: 'Pick a verified story and our team will take it from there.' },
-  si: { footExplore: 'සොයා බලන්න', footHow: 'ක්‍රියා කරන ආකාරය', footStories: 'විවෘත කතා', footTrust: 'අපගේ පොරොන්දුව', footTrust1: 'පවුල්වල අනන්‍යතාව කිසිවිටෙක පළ නොකෙරේ', footTrust2: 'සෑම කතාවක්ම අපගේ කණ්ඩායම විසින් තහවුරු කෙරේ', footTrust3: 'සම්බන්ධ කිරීමට පෙර පරිත්‍යාගශීලීන් තහවුරු කෙරේ', footLang: 'භාෂාව', footRights: 'සියලු හිමිකම් ඇවිරිණි.', footBack: 'ඉහළට', ctaTitle: 'එක් පොරොන්දුවකට පවුලක මුළු වසරම වෙනස් කළ හැක.', ctaSub: 'තහවුරු කළ කතාවක් තෝරන්න; ඉතිරිය අපගේ කණ්ඩායම බලා ගනී.' },
-  ta: { footExplore: 'ஆராயுங்கள்', footHow: 'எப்படி செயல்படுகிறது', footStories: 'திறந்த கதைகள்', footTrust: 'எங்கள் உறுதிமொழி', footTrust1: 'குடும்பங்களின் அடையாளம் ஒருபோதும் வெளியிடப்படாது', footTrust2: 'ஒவ்வொரு கதையும் எங்கள் குழுவால் சரிபார்க்கப்படுகிறது', footTrust3: 'தொடர்புக்கு முன் நன்கொடையாளர்கள் சரிபார்க்கப்படுகிறார்கள்', footLang: 'மொழி', footRights: 'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.', footBack: 'மேலே', ctaTitle: 'ஒரு உறுதிமொழி ஒரு குடும்பத்தின் ஆண்டையே மாற்றும்.', ctaSub: 'சரிபார்க்கப்பட்ட ஒரு கதையைத் தேர்ந்தெடுங்கள்; மீதியை எங்கள் குழு கவனித்துக்கொள்ளும்.' },
+  en: { footExplore: 'Explore', footHow: 'How it works', footStories: 'Open stories', footTrust: 'Our promise', footTrust1: 'Families’ identities are never published', footTrust2: 'Every story is verified by our team', footTrust3: 'Donors are verified before any contact', footLang: 'Language', footRights: 'All rights reserved.', footBack: 'Back to top', ctaTitle: 'One pledge can change a life.', ctaSub: 'Pick a verified story and our team will take it from there.' },
+  si: { footExplore: 'සොයා බලන්න', footHow: 'ක්‍රියා කරන ආකාරය', footStories: 'විවෘත කතා', footTrust: 'අපගේ පොරොන්දුව', footTrust1: 'පවුල්වල අනන්‍යතාව කිසිවිටෙක පළ නොකෙරේ', footTrust2: 'සෑම කතාවක්ම අපගේ කණ්ඩායම විසින් තහවුරු කෙරේ', footTrust3: 'සම්බන්ධ කිරීමට පෙර පරිත්‍යාගශීලීන් තහවුරු කෙරේ', footLang: 'භාෂාව', footRights: 'සියලු හිමිකම් ඇවිරිණි.', footBack: 'ඉහළට', ctaTitle: 'එක් පොරොන්දුවකට ජීවිතයක් වෙනස් කළ හැක.', ctaSub: 'තහවුරු කළ කතාවක් තෝරන්න; ඉතිරිය අපගේ කණ්ඩායම බලා ගනී.' },
+  ta: { footExplore: 'ஆராயுங்கள்', footHow: 'எப்படி செயல்படுகிறது', footStories: 'திறந்த கதைகள்', footTrust: 'எங்கள் உறுதிமொழி', footTrust1: 'குடும்பங்களின் அடையாளம் ஒருபோதும் வெளியிடப்படாது', footTrust2: 'ஒவ்வொரு கதையும் எங்கள் குழுவால் சரிபார்க்கப்படுகிறது', footTrust3: 'தொடர்புக்கு முன் நன்கொடையாளர்கள் சரிபார்க்கப்படுகிறார்கள்', footLang: 'மொழி', footRights: 'அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.', footBack: 'மேலே', ctaTitle: 'ஒரு உறுதிமொழி ஒரு வாழ்க்கையையே மாற்றும்.', ctaSub: 'சரிபார்க்கப்பட்ட ஒரு கதையைத் தேர்ந்தெடுங்கள்; மீதியை எங்கள் குழு கவனித்துக்கொள்ளும்.' },
 };
 
-export const STRINGS = Object.fromEntries(['en', 'si', 'ta'].map((l) => [l, { ...base[l], ...extra[l], ...foot[l] }]));
+
+// Wording aligned with the final proposal (letters received during the walk, field visits later; no religion/ethnic references).
+const fix = {
+  en: {
+    signInShort: 'Sign in',
+    heroSubtitle: 'Needs shared with us in letters along the walk across Sri Lanka. Personal identities remain strictly protected while verified donors step forward to help.',
+    searchPlaceholder: 'Search by need, district or keyword...',
+    privacyBadge: 'Identity Protected • Verified by our team',
+    claimPrivacyNote: 'For dignity and safety, personal contact details are shared only after our admin team verifies your pledge and coordinates directly.',
+    footerMission: 'A privacy-first bridge that connects verified needs with caring donors, for every Sri Lankan.',
+    statsCases: 'Stories Recorded', statsHelped: 'Needs Matched',
+    mapLiveLabel: 'Sri Lankan Unity Initiative',
+    how1t: 'Heard through letters', how1: 'People share their hardships in letters handed over during the walk across Sri Lanka. Our team keeps them safe and records each need. Field visits will follow.',
+    footerNote: 'Personal details of people who write to us are never published.',
+    footTrust1: 'Identities of people in need are never published',
+    cardFor: 'for stepping forward to help someone in need in {district}',
+  },
+  si: {
+    signInShort: 'ඇතුල් වන්න',
+    heroSubtitle: 'ශ්‍රී ලංකාව හරහා ගමන අතරතුර ලිපි මගින් අපට ලැබුණු අවශ්‍යතා. පුද්ගලික අනන්‍යතා දැඩි ලෙස ආරක්ෂා කෙරෙන අතර, සත්‍යාපිත පරිත්‍යාගශීලීන් උපකාර කිරීමට ඉදිරිපත් වෙති.',
+    searchPlaceholder: 'අවශ්‍යතාව, දිස්ත්‍රික්කය හෝ මූල පදය අනුව සොයන්න...',
+    privacyBadge: 'අනන්‍යතාව ආරක්ෂිතයි • අපගේ කණ්ඩායම විසින් තහවුරු කළා',
+    claimPrivacyNote: 'ගෞරවය සහ ආරක්ෂාව වෙනුවෙන්, පෞද්ගලික සම්බන්ධතා තොරතුරු බෙදා ගන්නේ අපගේ පරිපාලක කණ්ඩායම ඔබේ පොරොන්දුව තහවුරු කර සෘජුව සම්බන්ධීකරණය කළ පසුව පමණි.',
+    footerMission: 'තහවුරු කළ අවශ්‍යතා සැලකිලිමත් පරිත්‍යාගශීලීන් සමඟ සම්බන්ධ කරන, සෑම ශ්‍රී ලාංකිකයෙකු සඳහාම වූ, පෞද්ගලිකත්වය මුල් කරගත් පාලමකි.',
+    statsCases: 'සටහන් කළ කතා', statsHelped: 'සම්බන්ධ කළ අවශ්‍යතා',
+    mapLiveLabel: 'ශ්‍රී ලාංකික එකමුතු ව්‍යාපාරය',
+    how1t: 'ලිපි මගින් අසා දැනගනිමු', how1: 'ශ්‍රී ලංකාව හරහා ගමන අතරතුර භාර දෙන ලිපි මගින් මිනිසුන් තම දුක් කරදර බෙදා ගනිති. අපගේ කණ්ඩායම ඒවා ආරක්ෂිතව තබා ගෙන සෑම අවශ්‍යතාවක්ම සටහන් කරයි. පසුව ක්ෂේත්‍ර සංචාර ද ආරම්භ කෙරේ.',
+    footerNote: 'අපට ලියන අයගේ පෞද්ගලික තොරතුරු කිසිවිටෙක පළ නොකෙරේ.',
+    footTrust1: 'අවශ්‍යතා ඇති අයගේ අනන්‍යතාව කිසිවිටෙක පළ නොකෙරේ',
+    cardFor: '{district} හි අවශ්‍යතා ඇති කෙනෙකුට උපකාර කිරීමට ඉදිරිපත් වීම වෙනුවෙන්',
+  },
+  ta: {
+    signInShort: 'உள்நுழைய',
+    heroSubtitle: 'இலங்கை முழுவதும் நடைப்பயணத்தின் போது கடிதங்கள் மூலம் எங்களுக்குக் கிடைத்த தேவைகள். தனிப்பட்ட அடையாளங்கள் கண்டிப்பாகப் பாதுகாக்கப்படும்; சரிபார்க்கப்பட்ட நன்கொடையாளர்கள் உதவ முன்வருகிறார்கள்.',
+    searchPlaceholder: 'தேவை, மாவட்டம் அல்லது முக்கிய சொல் மூலம் தேடுங்கள்...',
+    privacyBadge: 'அடையாளம் பாதுகாக்கப்பட்டது • எங்கள் குழுவால் சரிபார்க்கப்பட்டது',
+    claimPrivacyNote: 'மரியாதை மற்றும் பாதுகாப்புக்காக, எங்கள் நிர்வாகக் குழு உங்கள் உறுதிமொழியைச் சரிபார்த்து நேரடியாக ஒருங்கிணைத்த பின்னரே தனிப்பட்ட தொடர்பு விவரங்கள் பகிரப்படும்.',
+    footerMission: 'சரிபார்க்கப்பட்ட தேவைகளை அக்கறையுள்ள நன்கொடையாளர்களுடன் இணைக்கும், ஒவ்வொரு இலங்கையருக்குமான, தனியுரிமையை முதன்மையாகக் கொண்ட பாலம்.',
+    statsCases: 'பதிவு செய்யப்பட்ட கதைகள்', statsHelped: 'இணைக்கப்பட்ட தேவைகள்',
+    mapLiveLabel: 'இலங்கை ஒற்றுமை முயற்சி',
+    how1t: 'கடிதங்கள் மூலம் கேட்கிறோம்', how1: 'இலங்கை முழுவதும் நடைப்பயணத்தின் போது கையளிக்கப்படும் கடிதங்கள் மூலம் மக்கள் தங்கள் துயரங்களைப் பகிர்கிறார்கள். எங்கள் குழு அவற்றைப் பாதுகாப்பாக வைத்து ஒவ்வொரு தேவையையும் பதிவு செய்கிறது. பின்னர் களப் பயணங்களும் தொடரும்.',
+    footerNote: 'எங்களுக்கு எழுதுபவர்களின் தனிப்பட்ட விவரங்கள் ஒருபோதும் வெளியிடப்படாது.',
+    footTrust1: 'தேவையுள்ளவர்களின் அடையாளம் ஒருபோதும் வெளியிடப்படாது',
+    cardFor: '{district} மாவட்டத்தில் தேவையுள்ள ஒருவருக்கு உதவ முன்வந்ததற்காக',
+  },
+};
+
+export const STRINGS = Object.fromEntries(['en', 'si', 'ta'].map((l) => [l, { ...base[l], ...extra[l], ...foot[l], ...fix[l] }]));
 
 export const DISTRICTS = {
   Ampara: ['Ampara', 'අම්පාර', 'அம்பாறை'], Anuradhapura: ['Anuradhapura', 'අනුරාධපුරය', 'அனுராதபுரம்'], Badulla: ['Badulla', 'බදුල්ල', 'பதுளை'],
