@@ -218,7 +218,7 @@ function Pledges({ toast }) {
             <div className="box"><h4>DONOR</h4><b>{p.donor.name}</b> <span className="muted small">({p.donor.district || 'n/a'}, prefers {LN[p.donor.lang]})</span>
               <div className="row" style={{ marginTop: 6 }}><a href={`tel:${p.donor.phone}`}>{p.donor.phone}</a>·<a href={wa(p.donor.phone)} target="_blank" rel="noreferrer noopener">WhatsApp</a>{p.donor.email && <>·<a href={`mailto:${p.donor.email}`}>{p.donor.email}</a></>}</div>
               {p.note && <div style={{ marginTop: 8 }}>“{p.note}”</div>}</div>
-            <div className="box private"><h4>FAMILY — PRIVATE</h4><b>{p.case.beneficiaryName || '—'}</b>
+            <div className="box private"><h4>PERSON IN NEED — PRIVATE</h4><b>{p.case.beneficiaryName || '—'}</b>
               <div className="row" style={{ marginTop: 6 }}>{p.case.beneficiaryPhone ? <a href={`tel:${p.case.beneficiaryPhone}`}>{p.case.beneficiaryPhone}</a> : '—'}</div>
               <div>{p.case.address}</div>{p.case.fieldNotes && <div className="small muted">{p.case.fieldNotes}</div>}</div>
           </div>

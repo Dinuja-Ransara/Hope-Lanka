@@ -6,7 +6,7 @@
 
 **Walking across our island. Turning silent struggles into shared hope.**
 
-A privacy-first platform that connects verified village needs with caring donors across Sri Lanka, in English, සිංහල and தமிழ்.
+A privacy-first platform that connects verified needs with caring donors across Sri Lanka, in English, සිංහල and தமிழ்.
 
 </div>
 
@@ -14,80 +14,55 @@ A privacy-first platform that connects verified village needs with caring donors
 
 ## What is Hope Lanka?
 
-Hope Lanka is a web platform and admin control panel that turns the needs collected by field walkers (volunteers who go from village to village and listen to families in person) into a clear, verified, public list of stories that donors can respond to.
+Ven. Gangasiripura Dhammaloka Thero is walking about 1,200 km across Sri Lanka with the theme "A Country Without Alcohol". Along the way, people hand him letters describing their problems: financial hardship, education needs and many others.
 
-Families are never exposed. The public website shows only the **need** (what is required, where, and how urgent it is). Names, phone numbers and addresses stay in a private database that only authorised admins can open.
+Those letters contain personal details, so they cannot be published. Hope Lanka was built for this situation. A small team records each need, the website publishes **only the need** (never names, phone numbers or addresses), and caring donors can step forward to help. The coordination team then verifies each donor and connects them safely with the person in need.
 
-When a donor steps forward, the coordination team is alerted, verifies the donor, contacts them, and connects them safely with the family. The donor receives a personalised thank-you card.
+In the future, the same platform will also support needs collected through direct field visits.
 
 ## Why does it exist?
 
-Good people are already walking the island and collecting hundreds of requests for help. Without a shared system, the same problems happen again and again:
+- **Letters are personal.** People trust the Thero with private matters, so their stories cannot simply be shared.
+- **Paper is hard to track.** Letters get lost, and nobody can see which needs have already been helped.
+- **Duplicate help.** Without a shared system, several donors help the same person while others are missed.
+- **Language barriers.** A story written in one language may never reach donors who speak another.
+- **No feedback.** Donors and letter writers rarely learn whether help arrived.
 
-- **Duplicate help.** Several donors help the same family while others are missed.
-- **Lost requests.** Notes in notebooks, chats and spreadsheets get forgotten.
-- **Privacy risks.** Sharing a family's story often means sharing their identity.
-- **Language barriers.** A story written in Sinhala may never reach a Tamil-speaking or English-speaking donor.
-- **No follow-up.** Donors rarely hear whether their help arrived, and families rarely know who helped.
-
-Hope Lanka solves this with one trusted place: every need is recorded once, verified, published without personal details, claimed by one donor at a time, and tracked until the help is delivered.
+Hope Lanka records every need once, verifies it, publishes it without personal details, lets one donor at a time claim it, and tracks it until the help is delivered.
 
 ## How it works
 
-1. **Listen.** Field walkers collect needs in person.
-2. **Record.** An admin adds the case in the control panel. The private details are saved separately from the public story.
-3. **Translate and verify.** The story is auto-translated into the other two languages, and the admin reviews each version before publishing.
-4. **Publish.** Only the story, district, category and urgency appear on the website.
-5. **Step forward.** A donor chooses a language, signs in with their name and phone number, and pledges to help. The story is reserved so no one else duplicates it.
-6. **Alert and verify.** Admins see a notification, contact the donor, verify them and connect them with the family.
-7. **Deliver and thank.** The admin marks the help as delivered. The donor already holds a personalised, downloadable thank-you card naming the help they gave.
+1. **Receive letters.** A trusted team member collects the letters and keeps them safe.
+2. **Record.** An admin reads each letter and enters the need. Private details are stored separately; the letter is never published.
+3. **Translate and verify.** The story is auto-translated into the other two languages and reviewed before publishing.
+4. **Publish.** The website shows only the story, district, category and urgency.
+5. **Step forward.** A donor signs in with their name and phone number and pledges. The story is reserved immediately.
+6. **Alert and verify.** Admins are notified, contact the donor, verify them and connect them with the person in need.
+7. **Deliver and thank.** Once help is delivered the case is closed, and the donor holds a personalised thank-you card.
 8. **Release if needed.** If a pledge falls through, the story returns to the website for another donor.
 
 ## Key features
 
-**For donors**
-- Language picker for English, සිංහල and தமிழ் (the name "Hope Lanka" always stays in English)
-- Every story card switches language instantly
-- Search and filter by district, category and urgency
-- Simple sign-in, with the pledge reserved immediately
-- Personalised thank-you card, downloadable as an image in any of the three languages
-- "My pledges" page to track status and re-download the card
+**Donors:** language choice (English, සිංහල, தமிழ்), instant card translation, search and filters, simple sign-in, a downloadable personalised thank-you card, and a "My pledges" page.
 
-**For admins**
-- Hidden control panel on a secret URL (there is no `/admin`)
-- White, left-sidebar dashboard that works on phone and desktop
-- Cases: create, edit, translate, publish or unpublish
-- Private family details kept away from the public website
-- Donor alerts with a bell badge, plus optional email alerts
-- Pledge workflow: contacted, verified, delivered or rejected
-- Donor directory with phone and WhatsApp links
-- Activity log of every admin action
+**Admins:** a hidden, white, left-sidebar control panel; cases with private details kept apart; auto-translation with review; donor alerts (optional email); pledge workflow (contacted, verified, delivered, rejected); donor directory; activity log.
 
-**For the super admin**
-- Creates, disables and deletes admin logins (Gmail and password)
-- Resets passwords
-- Removes demo data before launch
+**Super admin:** creates, disables and deletes admin logins and resets passwords. No one can self-register.
 
 ## Privacy and security
 
-- Personal details of families are never sent to the public website.
-- Admin sign-in is separate from donor sign-in and is rate-limited.
-- Passwords are hashed, and sessions use secure cookies.
-- The admin panel lives on a secret path and is hidden from search engines.
-- Only a limited number of admins exist, and only the super admin can create them.
-- Every admin action is recorded in the activity log.
+- Private details of people in need and original letters are never sent to public pages.
+- Passwords are stored only as one-way hashes (bcrypt).
+- Admin sign-in is separate, rate-limited and uses secure cookies.
+- The control panel lives on a secret address and is hidden from search engines.
+- Every admin action is recorded in an activity log.
+- Secrets live in server settings, never in the code.
 
-Hope Lanka handles sensitive information about vulnerable people. Please host it over HTTPS, keep regular backups of the database, and review every translation with a native speaker before publishing.
+Please host over HTTPS, back up the database regularly, and have Sinhala and Tamil translations checked by native speakers before publishing.
 
 ## Built with
 
-| Layer | Technology |
-|---|---|
-| Frontend | React and Vite |
-| Backend | Node.js and Express |
-| Database | SQLite (Node's built-in driver, no extra install) |
-| Translation | MyMemory (free) or Google Cloud Translation (optional) |
-| Fonts | Noto Sans, Noto Sans Sinhala, Noto Sans Tamil |
+React and Vite · Node.js and Express · SQLite (built into Node) · Noto Sans fonts
 
 ## Quick start
 
@@ -100,29 +75,22 @@ npm run build
 npm start
 ```
 
-The site runs at `http://localhost:3000`. The setup step prints the secret admin address.
-
 ## Project structure
 
 ```
-server/   API, database, translation, secret admin route
-src/site/ public website (three languages, thank-you card)
+server/    API, database, translation, secret admin route
+src/site/  public website (three languages, thank-you card)
 src/admin/ admin control panel
-public/   logo and hero artwork
-data/     SQLite database (created on first run, never commit this)
+public/    logo and hero artwork
+data/      SQLite database (created on first run, never commit this)
 ```
 
 ## Roadmap ideas
 
-- One-time-code (OTP) verification for donors
-- Photo attachments for verified cases
-- Monthly impact reports for supporters
-- Backup download button in the admin panel
-- District-level admin roles
-
-## Contributing and use
-
-This project supports a humanitarian effort. If you would like to help with translations, design or code, please open an issue or contact the maintainer.
+- Two-step verification for admins and phone-code (OTP) sign-in for donors
+- Automated encrypted backups and a backup download button
+- Support for needs collected through direct field visits
+- Monthly impact reports
 
 ---
 
