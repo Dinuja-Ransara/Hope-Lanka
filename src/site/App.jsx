@@ -6,6 +6,15 @@ import * as I from '../shared/icons.jsx';
 
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- rotating hero headline ---------- */
+// [dark part, accent part, number of accent words shown in gold]
+const EXTRA_LINES = [
+  { en: ['A\u00A0Little Help Today.', 'A\u00A0Brighter Tomorrow.', 1], si: ['අද කුඩා උපකාරයක්.', 'හෙට දීප්තිමත් දවසක්.', 2], ta: ['இன்று சிறு உதவி.', 'நாளை ஒளிமயமான வாழ்வு.', 2] },
+];
+const HERO_COUNT = 1 + EXTRA_LINES.length;
+const heroLine = (i, l) => (i === 0 ? [STRINGS[l].heroTitle1, STRINGS[l].heroTitle2, 1] : EXTRA_LINES[i - 1][l]);
+const HERO_COMBOS = ['en', 'si', 'ta'].flatMap((l) => Array.from({ length: HERO_COUNT }, (_, i) => ({ l, i })));
+
 /* ---------- small pieces ---------- */
 function CountUp({ to }) {
   const [n, setN] = useState(0);
@@ -38,6 +47,17 @@ function ScrollWords({ text, id, style }) {
     return () => io.disconnect();
   }, [go]);
   return <h3 ref={ref} id={id} style={style} className={`sw ${go ? 'go' : ''}`}><Words key={text} text={text} /></h3>;
+}
+
+// Shows one language and reserves the height of the tallest, so labels never change the layout.
+function Tri({ k, lang }) {
+  return (
+    <span className="trip">
+      {['en', 'si', 'ta'].map((l) => (
+        <span key={l} lang={l} className={`tri tri-${l} ${l === lang ? '' : 'off'}`} aria-hidden={l === lang ? undefined : 'true'}>{STRINGS[l][k]}</span>
+      ))}
+    </span>
+  );
 }
 
 function Modal({ children, onClose, wide, label }) {
@@ -202,6 +222,13 @@ export default function App() {
   const [modal, setModal] = useState(null); // {type, ...}
   const [toast, setToast] = useState('');
   const pending = useRef(null);
+  const [heroIdx, setHeroIdx] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  useEffect(() => {
+    if (reduceMotion || heroPaused || HERO_COUNT < 2) return undefined;
+    const id = setTimeout(() => setHeroIdx((i) => (i + 1) % HERO_COUNT), 6500);
+    return () => clearTimeout(id);
+  }, [heroIdx, heroPaused]);
 
   const t = STRINGS[lang || 'en'];
   useEffect(() => { document.documentElement.lang = lang || 'en'; }, [lang]);
@@ -254,23 +281,42 @@ export default function App() {
         <main>
           <div className="hero">
             <div>
-              <span className="badge"><i />Hope Lanka • {t.mapLiveLabel}</span>
-              <h2 className="hero-h" key={lang}>
-                <Words text={t.heroTitle1} />{' '}
-                <Words text={title2[0]} start={n1} className="g-gold" />{' '}
-                <Words text={title2.slice(1).join(' ')} start={n1 + 1} className="g-maroon" />
-              </h2>
-              <p className="hero-p">{t.heroSubtitle}</p>
+              <div onMouseEnter={() => setHeroPaused(true)} onMouseLeave={() => setHeroPaused(false)} onFocus={() => setHeroPaused(true)} onBlur={() => setHeroPaused(false)}>
+                <h2 className="hero-h" aria-label={heroLine(heroIdx, lang || 'en').slice(0, 2).join(' ')}>
+                  {HERO_COMBOS.map(({ l, i }) => {
+                    const [a, b, g] = heroLine(i, l);
+                    if (l === (lang || 'en') && i === heroIdx) {
+                      const words = b.split(' ');
+                      return (
+                        <span key={`${l}-${i}`} lang={l} className={`hh hh-${l}`} aria-hidden="true">
+                          <Words text={a} />{' '}
+                          <Words text={words.slice(0, g).join(' ')} start={a.split(' ').length} className="g-gold" />{' '}
+                          <Words text={words.slice(g).join(' ')} start={a.split(' ').length + g} className="g-maroon" />
+                        </span>
+                      );
+                    }
+                    return <span key={`${l}-${i}`} lang={l} className={`hh hh-${l} off`} aria-hidden="true">{a} {b}</span>;
+                  })}
+                </h2>
+                <div className="hero-dots" role="group" aria-label="Headline">
+                  {Array.from({ length: HERO_COUNT }, (_, i) => <button key={i} aria-label={`${i + 1}`} aria-pressed={heroIdx === i} onClick={() => setHeroIdx(i)} />)}
+                </div>
+              </div>
+              <p className="hero-p">
+                {['en', 'si', 'ta'].map((l) => (
+                  <span key={l} lang={l} className={`hp hp-${l} ${l === (lang || 'en') ? '' : 'off'}`} aria-hidden={l === (lang || 'en') ? undefined : 'true'}>{STRINGS[l].heroSubtitle}</span>
+                ))}
+              </p>
               <div className="stats">
-                <div className="stat"><b><CountUp to={stats.stories} /></b><span>{t.statsCases}</span></div>
-                <div className="stat"><b><CountUp to={stats.families} /></b><span>{t.statsHelped}</span></div>
-                <div className="stat"><b><CountUp to={stats.districts} /></b><span>{t.statsDistricts}</span></div>
+                <div className="stat"><b><CountUp to={stats.stories} /></b><Tri k="statsCases" lang={lang || 'en'} /></div>
+                <div className="stat"><b><CountUp to={stats.families} /></b><Tri k="statsHelped" lang={lang || 'en'} /></div>
+                <div className="stat"><b><CountUp to={stats.districts} /></b><Tri k="statsDistricts" lang={lang || 'en'} /></div>
               </div>
             </div>
             <HeroArt />
           </div>
 
-          <section className="eyebrow-free" id="how" aria-labelledby="howh">
+          <section className="eyebrow-free how" id="how" aria-labelledby="howh">
             <ScrollWords id="howh" text={t.howTitle} />
             <div className="steps">
               {[[I.Walk, 'how1t', 'how1'], [I.Shield, 'how2t', 'how2'], [I.Handshake, 'how3t', 'how3']].map(([Ic, a, b], i) => (
@@ -305,37 +351,35 @@ export default function App() {
           <a className="btn gold" href="#stories"><I.HandHeart size={20} />{t.exploreNeeds}</a>
         </div></div>
       </section>
-      <footer className="foot2">
-        <svg className="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 38 C260 78 520 2 780 34 S1200 70 1440 26" fill="none" stroke="#7C1D2E" strokeWidth="7" strokeLinecap="round" />
-          <path d="M0 50 C260 90 520 14 780 46 S1200 82 1440 38" fill="none" stroke="#D9A21F" strokeWidth="7" strokeLinecap="round" />
-          <path d="M0 62 C260 102 520 26 780 58 S1200 94 1440 50" fill="none" stroke="#3A6577" strokeWidth="7" strokeLinecap="round" />
-        </svg>
-        <div className="wrap f2-grid">
-          <div className="f2-about">
-            <img src="/logo.png" alt="Hope Lanka" width="150" />
-            <p>{t.footerMission}</p>
+      <footer className="foot4">
+        <div className="wrap">
+          <div className="f4-grid">
+            <div className="f4-about">
+              <img src="/logo.png" alt="Hope Lanka" />
+              <p>{t.footerMission}</p>
+            </div>
+            <nav className="f4-col" aria-label={t.footExplore}>
+              <h6>{t.footExplore}</h6>
+              <a href="#how">{t.footHow}</a>
+              <a href="#stories">{t.footStories}</a>
+              {donor
+                ? <button onClick={() => setModal({ type: 'mine' })}>{t.myPledgesTitle}</button>
+                : <button onClick={() => setModal({ type: 'signin' })}>{t.signIn}</button>}
+              {donor && <button onClick={logout}>{t.signOut}</button>}
+            </nav>
+            <div className="f4-col">
+              <h6>{t.footTrust}</h6>
+              <ul>{[t.footTrust1, t.footTrust2, t.footTrust3].map((x, i) => <li key={x}><span className="f4-ic" style={{ '--d': `${i * 0.6}s` }}><I.Shield size={20} /></span><span>{x}</span></li>)}</ul>
+            </div>
+            <div className="f4-col">
+              <h6>{t.footLang}</h6>
+              <div className="f4-langs" role="group" aria-label={t.footLang}>{LANGS.map((l) => <button key={l.code} aria-pressed={lang === l.code} onClick={() => setLang(l.code)}>{l.short}</button>)}</div>
+            </div>
           </div>
-          <nav className="f2-col" aria-label={t.footExplore}>
-            <h6>{t.footExplore}</h6>
-            <a href="#how">{t.footHow}</a>
-            <a href="#stories">{t.footStories}</a>
-            {donor
-              ? <button onClick={() => setModal({ type: 'mine' })}>{t.myPledgesTitle}</button>
-              : <button onClick={() => setModal({ type: 'signin' })}>{t.signIn}</button>}
-            {donor && <button onClick={logout}>{t.signOut}</button>}
-          </nav>
-          <div className="f2-col">
-            <h6>{t.footTrust}</h6>
-            <ul>{[t.footTrust1, t.footTrust2, t.footTrust3].map((x) => <li key={x}><I.Shield size={18} /><span>{x}</span></li>)}</ul>
-          </div>
-        </div>
-        <div className="wrap f2-bar">
-          <span>© {new Date().getFullYear()} Hope Lanka. {t.footRights}</span>
-          <span className="f2-motto">{t.cardMotto}</span>
-          <div className="f2-right">
-            <div className="f2-langs" role="group" aria-label={t.footLang}>{LANGS.map((l) => <button key={l.code} aria-pressed={lang === l.code} onClick={() => setLang(l.code)}>{l.short}</button>)}</div>
-            <button className="f2-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t.footBack} ↑</button>
+          <div className="f4-bar">
+            <span>© {new Date().getFullYear()} Hope Lanka. {t.footRights}</span>
+            <span>{t.cardMotto}</span>
+            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t.footBack}<I.ArrowUp size={16} /></button>
           </div>
         </div>
       </footer>

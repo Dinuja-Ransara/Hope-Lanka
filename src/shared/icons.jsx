@@ -57,6 +57,8 @@ export const Out = ({ size = 24 }) => wrap(<><path d="M10 4H6.500a2 2 0 00-2 2v1
 export const Menu = ({ size = 24 }) => wrap(<><path d="M4 7h16M4 12h10" /><path d="M4 17h16" stroke={G} /></>, size);
 export const Plus = ({ size = 24 }) => wrap(<path d="M12 5v14M5 12h14" />, size);
 export const Download = ({ size = 24 }) => wrap(<><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 19.500h14" /></>, size);
+export const ArrowUp = ({ size = 24 }) => wrap(<><path d="M12 19V6M6.500 11.500L12 6l5.500 5.500" /></>, size);
+export const ArrowRight = ({ size = 24 }) => wrap(<><path d="M5 12h13M12.500 6.500L18 12l-5.500 5.500" /></>, size);
 export const X = ({ size = 24 }) => wrap(<path d="M6 6l12 12M18 6L6 18" />, size);
 export const Search = ({ size = 24 }) => wrap(<><circle cx="11" cy="11" r="6.500" /><path d="M16 16l4.500 4.500" stroke={G} /></>, size);
 export const Check = ({ size = 24 }) => wrap(<path d="M5 12.500l4.500 4.500L19 7.500" />, size);
